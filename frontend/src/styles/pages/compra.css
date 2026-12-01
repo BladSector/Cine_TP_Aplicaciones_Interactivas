@@ -1,4 +1,19 @@
 /* 4. Detalle de película y flujo de compra */
+.purchase-pending {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.purchase-pending h1 {
+  font-size: 2rem;
+}
+
+.purchase-pending__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .movie-detail {
   padding-bottom: 1.5rem;
 }

@@ -1,32 +1,32 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import App from './App'
-import { AuthProvider } from './context/AuthContext'
-import { AccountProvider } from './context/AccountContext'
-import { CatalogProvider } from './context/CatalogContext'
-import { PurchaseProvider } from './context/PurchaseContext'
+import Aplicacion from './App'
+import { ProveedorSesion } from './context/ContextoSesion'
+import { ProveedorCuenta } from './context/ContextoCuenta'
+import { ProveedorCatalogo } from './context/ContextoCatalogo'
+import { ProveedorCompra } from './context/ContextoCompra'
 import './styles/global.css'
 
-const savedTheme = localStorage.getItem('film-zone-theme')
-const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
-  ? savedTheme
+const temaGuardado = localStorage.getItem('film-zone-theme')
+const temaInicial = temaGuardado === 'dark' || temaGuardado === 'light'
+  ? temaGuardado
   : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
-document.documentElement.dataset.theme = initialTheme
+document.documentElement.dataset.theme = temaInicial
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <CatalogProvider>
-          <AccountProvider>
-            <PurchaseProvider>
-              <App />
-            </PurchaseProvider>
-          </AccountProvider>
-        </CatalogProvider>
-      </AuthProvider>
+      <ProveedorSesion>
+        <ProveedorCatalogo>
+          <ProveedorCuenta>
+            <ProveedorCompra>
+              <Aplicacion />
+            </ProveedorCompra>
+          </ProveedorCuenta>
+        </ProveedorCatalogo>
+      </ProveedorSesion>
     </BrowserRouter>
   </StrictMode>,
 )

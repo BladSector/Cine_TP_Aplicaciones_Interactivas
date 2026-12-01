@@ -1,11 +1,11 @@
-import ScrollToTop from './components/common/ScrollToTop'
-import AppRoutes from './routes/AppRoutes'
+import VolverArriba from './components/common/VolverArriba'
+import RutasAplicacion from './routes/RutasAplicacion'
 
-export default function App() {
+export default function Aplicacion() {
   return (
     <>
-      <ScrollToTop />
-      <AppRoutes />
+      <VolverArriba />
+      <RutasAplicacion />
     </>
   )
 }

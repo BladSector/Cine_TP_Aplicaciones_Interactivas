@@ -1,28 +1,28 @@
 import { createPortal } from 'react-dom'
-import useDialog from '../../hooks/useDialog'
+import useDialogo from '../../hooks/useDialogo'
 
-export default function Modal({ title, children, onClose, actions, compact = false, closeDisabled = false }) {
-  const { dialogRef, requestClose } = useDialog({ onClose, closeDisabled })
+export default function Modal({ titulo, children, alCerrar, acciones, compacto = false, cierreDeshabilitado = false }) {
+  const { referenciaDialogo, solicitarCierre } = useDialogo({ alCerrar, cierreDeshabilitado })
 
   return createPortal(
-    <div className="modal-backdrop" role="presentation" onMouseDown={requestClose}>
+    <div className="modal-backdrop" role="presentation" onMouseDown={solicitarCierre}>
       <section
-        ref={dialogRef}
+        ref={referenciaDialogo}
         tabIndex={-1}
-        className={`modal-panel${compact ? ' modal-panel--compact' : ''}`}
+        className={`modal-panel${compacto ? ' modal-panel--compact' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
-        onMouseDown={(event) => event.stopPropagation()}
+        aria-label={titulo}
+        onMouseDown={(evento) => evento.stopPropagation()}
       >
         <header className="modal-header">
-          <h2>{title}</h2>
-          <button type="button" className="modal-close" onClick={requestClose} disabled={closeDisabled} aria-label="Cerrar">
+          <h2>{titulo}</h2>
+          <button type="button" className="modal-close" onClick={solicitarCierre} disabled={cierreDeshabilitado} aria-label="Cerrar">
             &times;
           </button>
         </header>
         <div className="modal-body">{children}</div>
-        {actions && <footer className="modal-actions">{actions}</footer>}
+        {acciones && <footer className="modal-actions">{acciones}</footer>}
       </section>
     </div>,
     document.body,

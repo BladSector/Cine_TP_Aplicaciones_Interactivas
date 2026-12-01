@@ -76,7 +76,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.6.4</version>
                 <configuration>
-                    <mainClass>desktop.inicio.CineDesktopApplication</mainClass>
+                    <mainClass>com.tp.cine.escritorio.inicio.AplicacionEscritorio</mainClass>
                 </configuration>
             </plugin>
         </plugins>
