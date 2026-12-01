@@ -1117,6 +1117,8 @@ cambiar `http://127.0.0.1:5173`; `-PlaywrightModule` acepta la ubicación extern
 Las respuestas de negocio se simulan: estas pruebas web no compran ni modifican usuarios reales.
 
 - `ReservasWeb.cjs`: respuestas tardías, reservas perdidas, butacas vendidas y pago lento.
+- `CerrarSesionWeb.cjs`: cancelar/confirmar cierre en PC y celular, limpieza de sesión y
+  liberación de reservas de una compra en curso.
 - `PagosWeb.cjs`: pago confirmado aunque fallen lecturas, respuesta perdida, recuperación tras
   recargar, misma referencia de compra y rechazo definitivo.
 - `VistasWeb.cjs`: nueve pantallas en celular, tablet y PC, sin errores de ejecución.

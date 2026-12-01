@@ -103,7 +103,7 @@ export function ProveedorSesion({ children }) {
       iniciarSesionEspectador,
       registrarEspectador,
       verificarCorreoEspectador,
-      logout: cerrarSesion,
+      cerrarSesion,
       esEspectador: Boolean(espectador),
     }),
     [
