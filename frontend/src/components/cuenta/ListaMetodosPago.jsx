@@ -6,6 +6,7 @@ import { valorProximoMes, metodoPagoVencido } from '../../utils/formato'
 import Modal from '../common/Modal'
 import DialogoConfirmacion from '../common/DialogoConfirmacion'
 import TarjetaPago from '../common/TarjetaPago'
+import SelectorMesVencimiento from '../compra/SelectorMesVencimiento'
 import { TARJETA_VACIA, formatearNumeroTarjeta } from '../../utils/pago'
 
 export default function ListaMetodosPago() {
@@ -135,8 +136,12 @@ export default function ListaMetodosPago() {
             </label>
             <div className="form-grid form-grid--two payment-form__row">
               <label>
-                Vencimiento
-                <input type="month" min={valorProximoMes()} name="fechaVencimiento" value={tarjeta.fechaVencimiento} onChange={actualizarTarjeta} autoComplete="cc-exp" required />
+                Vencimiento (mes y año)
+                <SelectorMesVencimiento
+                  minimo={valorProximoMes()}
+                  valor={tarjeta.fechaVencimiento}
+                  alCambiar={(fechaVencimiento) => establecerTarjeta((anterior) => ({ ...anterior, fechaVencimiento }))}
+                />
               </label>
               <label>
                 Código de seguridad

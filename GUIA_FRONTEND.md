@@ -364,7 +364,8 @@ la presentación común `TarjetaPago`.
 
 **[SelectorMesVencimiento.jsx](frontend/src/components/compra/SelectorMesVencimiento.jsx)**
 
-Calendario mes/año para vencimiento; `obtenerAnio` obtiene el año y los manejadores de clic
+Calendario mes/año para vencimiento, compartido por el pago de compras y el alta de tarjetas en el
+perfil; `obtenerAnio` obtiene el año y los manejadores de clic
 exterior/Escape cierran el selector.
 
 **[PagoMembresia.jsx](frontend/src/components/compra/PagoMembresia.jsx)**
@@ -1117,6 +1118,8 @@ cambiar `http://127.0.0.1:5173`; `-PlaywrightModule` acepta la ubicación extern
 Las respuestas de negocio se simulan: estas pruebas web no compran ni modifican usuarios reales.
 
 - `ReservasWeb.cjs`: respuestas tardías, reservas perdidas, butacas vendidas y pago lento.
+- `VencimientoTarjetaWeb.cjs`: selector compartido de mes/año en el perfil, meses vencidos y
+  guardado de tarjeta en PC/celular, con tema claro y oscuro.
 - `CerrarSesionWeb.cjs`: cancelar/confirmar cierre en PC y celular, limpieza de sesión y
   liberación de reservas de una compra en curso.
 - `PagosWeb.cjs`: pago confirmado aunque fallen lecturas, respuesta perdida, recuperación tras
