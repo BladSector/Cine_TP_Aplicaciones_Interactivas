@@ -34,6 +34,10 @@ public class VentanaPrincipal extends JFrame {
 
     public VentanaPrincipal(ClienteApi clienteApi, String rol, String usuario) {
         super("Cine API - " + nombreRol(rol));
+        java.net.URL urlIcono = getClass().getResource("/static/images/logo.png");
+        if (urlIcono != null) {
+            setIconImage(new javax.swing.ImageIcon(urlIcono).getImage());
+        }
         this.clienteApi = clienteApi;
         this.sesionApi = new SesionApi(clienteApi);
         this.rol = rol;

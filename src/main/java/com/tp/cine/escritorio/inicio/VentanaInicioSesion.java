@@ -32,6 +32,10 @@ public class VentanaInicioSesion extends JFrame {
 
     public VentanaInicioSesion(ClienteApi clienteApi) {
         super("Cine API - Personal");
+        java.net.URL urlIcono = getClass().getResource("/static/images/logo.png");
+        if (urlIcono != null) {
+            setIconImage(new javax.swing.ImageIcon(urlIcono).getImage());
+        }
         this.clienteApi = clienteApi;
         this.sesionApi = new SesionApi(clienteApi);
         construirVista();
