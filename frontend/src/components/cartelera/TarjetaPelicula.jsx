@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { formatearFormatoFuncion, formatearIdioma, formatearDiaFuncion, formatearImporte, horaCorta } from '../../utils/formato'
 
@@ -8,6 +10,8 @@ function idiomaAbreviado(idioma) {
 }
 
 export default function TarjetaPelicula({ pelicula, funcionesRecibidas, alSeleccionarFuncion, mostrarFechas = false }) {
+  const [horariosAbiertos, establecerHorariosAbiertos] = useState(false)
+
   const agrupados = {}
   for (const funcionItem of funcionesRecibidas) {
     const clave = `${mostrarFechas ? funcionItem.fecha : ''}|${funcionItem.formato}|${funcionItem.idioma}`
@@ -34,6 +38,10 @@ export default function TarjetaPelicula({ pelicula, funcionesRecibidas, alSelecc
     )
   })
 
+  // Si mostrarFechas es false (Cartelera), queda siempre expandido.
+  // Si mostrarFechas es true (Películas), depende del botón desplegable.
+  const estaExpandido = !mostrarFechas || horariosAbiertos
+
   return (
     <article className="movie-card">
       <Link
@@ -59,9 +67,22 @@ export default function TarjetaPelicula({ pelicula, funcionesRecibidas, alSelecc
         <h3>{pelicula.titulo}</h3>
         <p className="movie-card__desc">{pelicula.descripcion}</p>
 
+        {mostrarFechas && (
+          <button
+            type="button"
+            className="movie-card__schedule-toggle"
+            aria-expanded={horariosAbiertos}
+            aria-controls={`movie-schedule-${pelicula.id}`}
+            onClick={() => establecerHorariosAbiertos((abierto) => !abierto)}
+          >
+            <span>{horariosAbiertos ? 'Ocultar funciones' : 'Ver funciones'}</span>
+            <ChevronDown size={18} aria-hidden="true" />
+          </button>
+        )}
+
         <div
           id={`movie-schedule-${pelicula.id}`}
-          className="movie-card__schedule is-expanded"
+          className={`movie-card__schedule${estaExpandido ? ' is-expanded' : ''}`}
         >
           <p className="movie-card__schedule-label">
             {funcionesRecibidas.length === 0 ? 'Sin funciones programadas.' : 'Horarios:'}
