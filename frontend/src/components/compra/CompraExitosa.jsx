@@ -67,7 +67,7 @@ export default function CompraExitosa({
           </p>
 
           <Link to="/club" className="primary-button">
-            Volver al club
+            Volver al Club
           </Link>
       </PaginaCompraExitosa>
     )
@@ -77,15 +77,26 @@ export default function CompraExitosa({
 
   return (
     <PaginaCompraExitosa>
-        <p className="eyebrow">Compra confirmada</p>
-        <h1>{soloCandy ? '¡Tu pedido está listo!' : '¡Listo para la gran pantalla!'}</h1>
-        <p>
-          Enviamos el comprobante a <strong>{espectador.email}</strong>.{' '}
-          {soloCandy
-            ? 'Presentá el QR en el candy para retirar tus productos.'
-            : 'Tus entradas ya están listas. También podés verlas en Mi cuenta.'}
-        </p>
-        <DetalleTicket comprobante={comprobante} pelicula={pelicula} />
+      <p className="eyebrow">Compra confirmada</p>
+      <h1>{soloCandy ? '¡Tu pedido está listo!' : '¡Listo para la gran pantalla!'}</h1>
+      <p>
+        Enviamos el comprobante a <strong>{espectador.email}</strong>.{' '}
+        {soloCandy ? (
+          'Presentá el QR en el candy para retirar tus productos.'
+        ) : (
+          <>
+            Tus entradas ya están listas. También podés verlas en{' '}
+           <Link
+             to="/cuenta#entradas"
+             style={{ fontWeight: 700, textDecoration: 'underline', color: 'inherit' }}
+           >
+             Mis tickets
+           </Link>
+            .
+          </>
+        )}
+      </p>
+      <DetalleTicket comprobante={comprobante} pelicula={pelicula} />
     </PaginaCompraExitosa>
   )
 }
