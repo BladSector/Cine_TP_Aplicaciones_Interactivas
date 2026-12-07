@@ -5,14 +5,6 @@ import { gsap } from 'gsap';
 
 import './AccordionGallery.css';
 
-const ELEMENTOS_PREDETERMINADOS = [
-  { image: 'https://picsum.photos/id/1015/900/1200', etiqueta: 'Canyon', link: '#' },
-  { image: 'https://picsum.photos/id/1018/900/1200', etiqueta: 'Ridgeline', link: '#' },
-  { image: 'https://picsum.photos/id/1039/900/1200', etiqueta: 'Falls', link: '#' },
-  { image: 'https://picsum.photos/id/1043/900/1200', etiqueta: 'Harbour', link: '#' },
-  { image: 'https://picsum.photos/id/1044/900/1200', etiqueta: 'Skyline', link: '#' }
-];
-
 const GaleriaAcordeon = ({
   elementos = ELEMENTOS_PREDETERMINADOS,
   indicePredeterminado = 2,
